@@ -113,7 +113,6 @@ class ExoPlayerBackend(
 					)
 				)
 				.setEnableFloatOutput(enableFloatOutput)
-				.setEnableAudioOutputPlaybackParams(enableAudioOutputPlaybackParams)
 				.build()
 		}.apply {
 			setEnableDecoderFallback(true)
