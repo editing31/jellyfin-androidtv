@@ -52,17 +52,17 @@ private val supportedAudioCodecs = arrayOf(
 )
 
 private val hlsMpegTsAudioCodecs = arrayOf(
-	Codec.Audio.AAC,
 	Codec.Audio.AC3,
 	Codec.Audio.EAC3,
+	Codec.Audio.AAC,
 	Codec.Audio.MP3
 )
 
 private val hlsFmp4AudioCodecs = arrayOf(
-	Codec.Audio.AAC,
 	Codec.Audio.AC3,
 	Codec.Audio.EAC3,
-	Codec.Audio.MP3,
+	Codec.Audio.AAC,
+	Codec.Audio.MP3
 	Codec.Audio.ALAC,
 	Codec.Audio.FLAC,
 	Codec.Audio.OPUS,
@@ -560,6 +560,16 @@ fun createDeviceProfile(
 
 		conditions {
 			ProfileConditionValue.AUDIO_CHANNELS lowerThanOrEquals if (downMixAudio) 2 else 8
+		}
+	}
+
+	// AAC can't be passed through, so multichannel AAC is converted to AC3 by the server
+	codecProfile {
+		type = CodecType.VIDEO_AUDIO
+		codec = Codec.Audio.AAC
+
+		conditions {
+			ProfileConditionValue.AUDIO_CHANNELS lowerThanOrEquals 2
 		}
 	}
 
