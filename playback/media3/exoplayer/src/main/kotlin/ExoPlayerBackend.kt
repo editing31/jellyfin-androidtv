@@ -18,6 +18,9 @@ import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.audio.AudioCapabilities
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.util.EventLogger
@@ -97,7 +100,22 @@ class ExoPlayerBackend(
 			}
 		} else DefaultMediaSourceFactory(dataSourceFactory, extractorsFactory)
 
-		val renderersFactory = DefaultRenderersFactory(context).apply {
+				val renderersFactory = object : DefaultRenderersFactory(context) {
+			override fun buildAudioSink(
+				context: Context,
+				enableFloatOutput: Boolean,
+				enableAudioOutputPlaybackParams: Boolean,
+			): AudioSink = DefaultAudioSink.Builder(context)
+				.setAudioCapabilities(
+					AudioCapabilities(
+						intArrayOf(C.ENCODING_AC3, C.ENCODING_E_AC3, C.ENCODING_DTS),
+						6,
+					)
+				)
+				.setEnableFloatOutput(enableFloatOutput)
+				.setEnableAudioOutputPlaybackParams(enableAudioOutputPlaybackParams)
+				.build()
+		}.apply {
 			setEnableDecoderFallback(true)
 			setExtensionRendererMode(
 				when (exoPlayerOptions.preferFfmpeg) {
