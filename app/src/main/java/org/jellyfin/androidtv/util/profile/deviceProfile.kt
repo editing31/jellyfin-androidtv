@@ -62,7 +62,7 @@ private val hlsFmp4AudioCodecs = arrayOf(
 	Codec.Audio.AC3,
 	Codec.Audio.EAC3,
 	Codec.Audio.AAC,
-	Codec.Audio.MP3
+	Codec.Audio.MP3,
 	Codec.Audio.ALAC,
 	Codec.Audio.FLAC,
 	Codec.Audio.OPUS,
